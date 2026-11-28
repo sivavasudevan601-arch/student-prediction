@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<section class="auth card"><div class="eyebrow">GET STARTED</div><h1>Create student account</h1>
+<p class="muted">Register to record and track your academic progress.</p>
+<form method="post">
+<label>Full name</label><input name="name" required placeholder="Your name">
+<label>Email address</label><input type="email" name="email" required placeholder="student@example.com">
+<label>Password (minimum 8 characters)</label><input type="password" name="password" minlength="8" required>
+<button type="submit">Create account</button>
+</form><p class="switch">Already registered? <a href="{{ url_for('login') }}">Login</a></p></section>
+{% endblock %}

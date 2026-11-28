@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block content %}
+<div class="heading"><div><div class="eyebrow">STUDENT OVERVIEW</div><h1>Hello, {{ user.name }} 👋</h1>
+<p class="muted">Track your attendance, assessments and project submissions.</p></div>
+<div class="avatar">{{ user.name[:1]|upper }}</div></div>
+<section class="grid">
+<div class="card metric"><span>AI predicted score</span><strong>{% if prediction is not none %}{{ prediction }}%{% else %}--{% endif %}</strong><small>Estimated overall performance</small></div>
+<div class="card metric"><span>Performance level</span><strong class="level">{{ level or "Not available" }}</strong><small>Based on your latest update</small></div>
+<div class="card metric"><span>Student account</span><strong class="account">Active</strong><small>{{ user.email }}</small></div>
+</section>
+<div class="columns">
+<section class="card"><h2>Update your performance</h2><p class="muted">Enter each score as a percentage from 0 to 100.</p>
+<form method="post" class="data-form">
+<label>Attendance (%)</label><input type="number" name="attendance" min="0" max="100" step="0.1" required value="{{ record.attendance if record else '' }}" placeholder="e.g. 90">
+<label>Exam performance (%)</label><input type="number" name="exam" min="0" max="100" step="0.1" required value="{{ record.exam if record else '' }}" placeholder="e.g. 82">
+<label>Assignment submission (%)</label><input type="number" name="assignment" min="0" max="100" step="0.1" required value="{{ record.assignment if record else '' }}" placeholder="e.g. 95">
+<label>Projects submission (%)</label><input type="number" name="project" min="0" max="100" step="0.1" required value="{{ record.project if record else '' }}" placeholder="e.g. 88">
+<button type="submit">Save & predict performance</button></form></section>
+<section class="card chart-card"><h2>Performance breakdown</h2><p class="muted">Your latest recorded scores</p>
+<canvas id="performanceChart"></canvas>
+{% if prediction is not none %}<div class="prediction"><span>Prediction insight</span><p>{{ message }}</p></div>{% else %}<p class="empty">Add your scores to generate your first prediction.</p>{% endif %}
+</section></div>
+<div class="note">Note: This is a learning/demo prediction model trained on synthetic sample data. It is not an official grade or a substitute for faculty evaluation.</div>
+<script>
+new Chart(document.getElementById('performanceChart'), {
+ type:'bar',
+ data:{labels:['Attendance','Exam','Assignments','Projects'],
+ datasets:[{label:'Score (%)',data:{{ chart_values|tojson }},backgroundColor:['#5b8def','#8c75e8','#36b6a1','#f2a65a'],borderRadius:8}]},
+ options:{responsive:true,scales:{y:{beginAtZero:true,max:100}},plugins:{legend:{display:false}}}
+});
+</script>
+{% endblock %}
